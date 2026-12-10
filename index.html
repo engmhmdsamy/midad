@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>مداد — استوديو الحبر العربي التوليدي</title>
+<meta name="description" content="مداد استوديو بيحوّل أي كلمة عربية لنقاط حبر حيّة تتفاعل مع حركتك. اختار الخط واللون والأسلوب، وحمّل لوحتك كصورة." />
+<meta name="theme-color" content="#070b10" />
+<meta property="og:title" content="مداد — استوديو الحبر العربي" />
+<meta property="og:description" content="اكتب كلمة عربية… وشوفها بتتحوّل لوحة حبر حيّة في المتصفح." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3c4.4 5.6 8 9.9 8 14.2A8 8 0 0 1 8 17.2C8 12.9 11.6 8.6 16 3z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="17.6" r="2.6" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-name">مداد</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#studio" data-i18n="nav.studio">الاستوديو</a>
+    <a href="#gallery" data-i18n="nav.gallery">المعرض</a>
+    <a href="#words" data-i18n="nav.words">الكلمات</a>
+    <a href="#about" data-i18n="nav.about">عن مداد</a>
+  </nav>
+  <div class="header-tools">
+    <button class="pill" id="lang-toggle" type="button" aria-label="تغيير اللغة">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="kicker" data-i18n="hero.kicker">استوديو حبر توليدي · يعمل في المتصفح</p>
+      <h1 class="hero-title" data-i18n="hero.title">اكتب كلمة… تتحوّل لوحة</h1>
+      <p class="hero-sub" data-i18n="hero.sub">مداد بيحوّل أي كلمة عربية لنقاط حبر حيّة تتنفّس وتتفاعل مع إيدك. اختار الخط واللون، وحرّك الماوس جوه الحروف.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#studio" data-i18n="hero.cta1">افتح الاستوديو</a>
+        <button class="btn" id="hero-random" type="button" data-i18n="hero.cta2">كلمة عشوائية</button>
+      </div>
+      <p class="hero-meta"><span id="hero-word-label">مداد</span> · <span data-i18n="hero.meta">مبني بالكانفس من الصفر، من غير أي مكتبات رسم</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="studio">
+    <div class="section-head reveal">
+      <h2 data-i18n="studio.title">الاستوديو</h2>
+      <p data-i18n="studio.sub">اكتب، اختار، والعب بالحبر.</p>
+    </div>
+
+    <div class="studio-grid reveal">
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="stage"></canvas>
+        <div class="stage-badge" id="stage-stats">—</div>
+        <button class="icon-btn" id="btn-immersive" type="button" data-i18n-title="studio.immersive" title="ملء الشاشة">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+        </button>
+      </div>
+
+      <aside class="panel">
+        <label class="field">
+          <span class="field-label" data-i18n="studio.word">الكلمة</span>
+          <input id="word-input" class="text-input" type="text" maxlength="26" value="سلام" autocomplete="off" spellcheck="false" placeholder="اكتب كلمة عربية" />
+        </label>
+
+        <div class="field">
+          <span class="field-label" data-i18n="studio.font">الخط</span>
+          <div class="chips" id="font-chips"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" data-i18n="studio.style">الأسلوب</span>
+          <div class="chips" id="style-chips"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" data-i18n="studio.palette">الألوان</span>
+          <div class="swatches" id="palette-chips"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="studio.density">كثافة الحبر</span> <em id="density-val">6000</em></span>
+          <input id="density" class="range" type="range" min="800" max="20000" step="200" value="6000" />
+        </div>
+
+        <div class="field">
+          <span class="field-label"><span data-i18n="studio.size">حجم النقطة</span> <em id="size-val">1.7</em></span>
+          <input id="size" class="range" type="range" min="0.6" max="4" step="0.1" value="1.7" />
+        </div>
+
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="btn-render" type="button" data-i18n="studio.render">ارسم تاني</button>
+          <button class="btn" id="btn-shuffle" type="button" data-i18n="studio.shuffle">فاجئني</button>
+          <button class="btn" id="btn-export" type="button" data-i18n="studio.export">تحميل PNG</button>
+          <button class="btn" id="btn-save" type="button" data-i18n="studio.save">حفظ في المعرض</button>
+          <button class="btn btn-ghost" id="btn-share" type="button" data-i18n="studio.share">نسخ الرابط</button>
+        </div>
+        <p class="hint" data-i18n="studio.hint">حرّك الماوس جوه الحروف، أو دوس على الشاشة. المسافة = كلمة جديدة.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="section-head reveal">
+      <h2 data-i18n="gallery.title">المعرض</h2>
+      <p data-i18n="gallery.sub">لوحاتك محفوظة على جهازك، وتفضل موجودة بعد ما تقفل الصفحة.</p>
+    </div>
+    <div class="gallery-grid reveal" id="gallery-grid"></div>
+    <p class="empty" id="gallery-empty" data-i18n="gallery.empty">لسه مفيش لوحات. اعمل واحدة في الاستوديو ودوس «حفظ في المعرض».</p>
+  </section>
+
+  <section class="section" id="words">
+    <div class="section-head reveal">
+      <h2 data-i18n="words.title">كلمات</h2>
+      <p data-i18n="words.sub">دوس على أي كلمة وجرّبها في الاستوديو.</p>
+    </div>
+    <div class="word-list reveal" id="word-list"></div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="about-grid reveal">
+      <div>
+        <h2 data-i18n="about.title">عن مداد</h2>
+        <p data-i18n="about.p1">مداد مش مجرد صفحة عرض. ده استوديو بيحوّل الحروف العربية لنظام جزيئات: الكلمة بتترسم في كانفس مخفي، وبعدين بيتسحب منها آلاف النقاط، كل نقطة ليها موقع أصلي وزُنبرك ونبضة، فبتقدر تتفاعل مع حركة إيدك وترجع مكانها بنفسها.</p>
+        <p data-i18n="about.p2">الفكرة إن الخط العربي بيتقرأ كحركة، مش كخط ثابت. كل أسلوب بيقرأ الحروف بطريقة مختلفة: حبر، نور، خيوط، ذهب، أو حبر مائع بيسيب أثر وراه.</p>
+      </div>
+      <div class="about-side">
+        <h3 data-i18n="about.stack">اللي مستخدم جوه</h3>
+        <p class="stack" data-i18n="about.stackList">Canvas 2D · جزيئات بنظام زُنبرك · Pointer Events · خطوط عربية حقيقية · تصدير PNG · PWA يشتغل أوفلاين · من غير أي مكتبة خارجية</p>
+        <h3 data-i18n="about.links">الروابط</h3>
+        <p class="links">
+          <a href="https://github.com/engmhmdsamy" target="_blank" rel="noopener">github.com/engmhmdsamy</a>
+        </p>
+        <p class="made" data-i18n="about.made">اتبنى لـ محمد سامي — واجهات أمامية</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span data-i18n="footer.rights">مداد · استوديو حبر عربي توليدي</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
